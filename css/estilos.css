@@ -1,0 +1,129 @@
+/* =========================
+   Enlace Saltar al contenido
+   ========================= */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000;
+  color: #fff;
+  padding: 8px;
+  z-index: 100;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* =========================
+   Navegación con Flexbox
+   ========================= */
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background-color: #007BFF;
+  padding: 10px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  color: yellow;
+  transform: scale(1.1);
+  transition: transform 0.3s, color 0.3s;
+}
+
+/* =========================
+   Galería con Grid
+   ========================= */
+.galeria-grid {
+  display: grid;
+  gap: 15px;
+  margin: 20px auto;
+  justify-content: center; /* centra la galería */
+}
+
+/* =========================
+   Ajuste de columnas según página
+   ========================= */
+body:has(#main:has(img[src*="imagen6"])) .galeria-grid {
+  grid-template-columns: 1fr; /* solo imagen6, una columna */
+  max-width: 500px; /* limita ancho */
+}
+
+body:has(#main:has(img[src*="imagen2"])) .galeria-grid {
+  grid-template-columns: repeat(2, 1fr); /* 4 imágenes, 2 columnas */
+  max-width: 800px;
+}
+
+body:has(#main:has(img[src*="imagen1"])) .galeria-grid {
+  grid-template-columns: repeat(3, 1fr); /* 3 imágenes, 3 columnas */
+  max-width: 800px;
+}
+
+/* =========================
+   Estilo de imágenes (modelo de caja)
+   ========================= */
+.galeria-grid img {
+  width: 100%;
+  height: auto;
+  border: 3px solid #333;
+  padding: 5px;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+.galeria-grid img:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   Ajuste específico para imágenes 6, 7, 8
+   ========================= */
+.galeria-grid img[src*="imagen6"],
+.galeria-grid img[src*="imagen7"],
+.galeria-grid img[src*="imagen8"] {
+  max-width: 400px; /* ancho máximo */
+  margin: 0 auto;   /* centra la imagen */
+  display: block;
+}
+
+/* =========================
+   Selector nth-child para bordes diferentes
+   ========================= */
+
+/* index.html → 1 imagen */
+body:has(#main:has(img[src*="imagen6"])) .galeria-grid img:nth-child(1) {
+  border-radius: 50%;
+}
+
+/* pagina2.html → 4 imágenes */
+body:has(#main:has(img[src*="imagen2"])) .galeria-grid img:nth-child(1) {
+  border-radius: 50%;
+}
+body:has(#main:has(img[src*="imagen2"])) .galeria-grid img:nth-child(2) {
+  border-radius: 20px;
+}
+body:has(#main:has(img[src*="imagen2"])) .galeria-grid img:nth-child(3) {
+  border-radius: 10px;
+}
+body:has(#main:has(img[src*="imagen2"])) .galeria-grid img:nth-child(4) {
+  border-radius: 30px;
+}
+
+/* pagina3.html → 3 imágenes */
+body:has(#main:has(img[src*="imagen1"])) .galeria-grid img:nth-child(1) {
+  border-radius: 50%;
+}
+body:has(#main:has(img[src*="imagen1"])) .galeria-grid img:nth-child(2) {
+  border-radius: 20px;
+}
+body:has(#main:has(img[src*="imagen1"])) .galeria-grid img:nth-child(3) {
+  border-radius: 10px;
+}
